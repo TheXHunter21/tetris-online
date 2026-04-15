@@ -1,0 +1,315 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Press Start 2P', cursive;
+  background: radial-gradient(circle at top, #111 0%, #050505 45%, #000 100%);
+  color: #f7f7f7;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px; /* Tamaño base reducido para domar la fuente pixelada */
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  max-width: 750px; /* <--- Esto le da el espacio necesario a la barra del HOLD */
+  padding: 10px;
+}
+
+h1 {
+  margin: 0 0 15px 0;
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 4px 4px #ff00ff, -4px -4px #00ffff;
+}
+
+.top-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 20px;
+  color: #00ffff;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+.game-layout {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#tetris {
+  border: 4px solid #444;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  background: #080808;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+  height: 500px;
+  justify-content: space-between;
+}
+
+/* MARCADORES VERDE Y DORADO */
+#currentScore {
+  font-size: 10px;
+  padding: 12px 8px;
+  border: 2px solid rgba(0, 255, 0, 0.4);
+  border-radius: 4px;
+  background: rgba(0, 255, 0, 0.08);
+  color: #00ff00;
+  text-shadow: 0 0 8px rgba(0, 255, 0, 0.6);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#opponentScore {
+  font-size: 10px;
+  padding: 12px 8px;
+  border: 2px solid rgba(255, 232, 77, 0.4);
+  border-radius: 4px;
+  background: rgba(255, 232, 77, 0.08);
+  color: #ffeb7a;
+  text-shadow: 0 0 4px rgba(255, 232, 77, 0.4);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#bestScore { font-size: 8px; color: #888; }
+
+#opponentBoardContainer {
+  width: 100%;
+  background: rgba(20, 20, 20, 0.6);
+  padding: 10px 0;
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+
+#opponentBoardContainer div { font-size: 8px; margin-bottom: 8px; }
+#opponentCanvas { border: 2px solid #444; background: #080808; }
+
+.next-piece { width: 100%; }
+.next-piece div { font-size: 10px; margin-bottom: 10px; }
+#nextCanvas { border: 2px solid #444; background: #000; border-radius: 4px; }
+
+@keyframes scorePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); filter: brightness(1.5); }
+  100% { transform: scale(1); }
+}
+.score-animate { animation: scorePop 0.3s ease-out; }
+
+
+/* =========================================
+   EL LOBBY NEÓN GLASSMORPHISM (RESTAURADO)
+   ========================================= */
+#lobbyOverlay {
+  position: fixed;
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.95) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* Lo mantiene por encima de todo el juego */
+  backdrop-filter: blur(5px);
+}
+
+.lobby-card {
+  width: 100%;
+  max-width: 420px; /* Ensanchado para que quepa la fuente pixelada */
+  padding: 30px;
+  background: rgba(15, 15, 20, 0.75);
+  backdrop-filter: blur(10px);
+  border: 2px solid #00d9ff;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.3), inset 0 0 20px rgba(0, 217, 255, 0.05);
+  color: #f7f7f7;
+}
+
+.lobby-card h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 16px;
+  color: #00d9ff;
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+  line-height: 1.5;
+}
+
+.create-row, .join-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.time-select, #roomInput {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px; /* Letra pequeña para que no rompa los bordes */
+  padding: 12px;
+  border: 2px solid rgba(0, 217, 255, 0.3);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #00d9ff;
+  outline: none;
+}
+#roomInput { flex: 1; }
+
+.lobby-button {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  padding: 12px;
+  border: 2px solid #00d9ff;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.15) 0%, rgba(0, 217, 255, 0.05) 100%);
+  color: #00d9ff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lobby-button:hover {
+  background: rgba(0, 217, 255, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+}
+
+.lobby-text {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px dashed rgba(0, 217, 255, 0.3);
+  font-size: 8px;
+  line-height: 2;
+}
+
+#roomCodeDisplay { 
+  color: #00ffff; 
+}
+
+.small-btn {
+  padding: 8px;
+  font-size: 8px;
+  margin-left: 10px;
+}
+
+/* =========================================
+   SETTINGS MODAL
+   ========================================= */
+.modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(15, 15, 20, 0.95);
+  border: 2px solid #ff00ff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.4), inset 0 0 20px rgba(255, 0, 255, 0.05);
+  z-index: 2000;
+  min-width: 280px;
+  backdrop-filter: blur(10px);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+#garbageRatioContainer {
+  width: 100%;
+}
+
+.setting-option label {
+  cursor: pointer;
+  color: #f7f7f7;
+}
+
+.setting-option select {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  padding: 10px;
+  border: 2px solid rgba(255, 0, 255, 0.3);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ff99ff;
+  outline: none;
+}
+
+.hidden-sm {
+  display: none !important;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #ff00ff;
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+  text-align: center;
+}
+
+.setting-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  font-size: 10px;
+}
+
+.setting-option input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #ff00ff;
+}
+
+.setting-option label {
+  cursor: pointer;
+  color: #f7f7f7;
+}
+
+.modal-content .lobby-button {
+  width: 100%;
+  margin-top: 15px;
+  border-color: #ff00ff;
+  background: linear-gradient(135deg, rgba(255, 0, 255, 0.15) 0%, rgba(255, 0, 255, 0.05) 100%);
+  color: #ff00ff;
+}
+
+.modal-content .lobby-button:hover {
+  background: rgba(255, 0, 255, 0.3);
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+}
+.attack-message {
+  width: 220px;
+  min-height: 18px;
+  color: #ffff66;
+  font-size: 8px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+/* =========================================
+   HOLD SIDEBAR
+   ========================================= */
+.sidebar-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+  height: 500px;
+  justify-content: flex-start;
+  padding-top: 20px;
+}
+
+#holdCanvas {
+  border: 2px solid #444;
+  background: #000;
+  border-radius: 4px;
+}
